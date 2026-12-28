@@ -1,3 +1,4 @@
+
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { boardService, columnService, taskService } from '../services/board.service';
 import type {
@@ -72,6 +73,22 @@ export const useBoardDetail = (boardId: string | undefined) => {
     queryKey: boardDetailQueryKey(boardId || ''),
     queryFn: () => boardService.getBoardById(boardId!),
     enabled: !!boardId,
+  });
+
+  const updateBoardMutation = useMutation({
+    mutationFn: ({ boardId, payload }: { boardId: string; payload: UpdateBoardPayload }) =>
+      boardService.updateBoard(boardId, payload),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: BOARDS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: boardDetailQueryKey(variables.boardId) });
+    },
+  });
+
+  const deleteBoardMutation = useMutation({
+    mutationFn: (boardId: string) => boardService.deleteBoard(boardId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: BOARDS_QUERY_KEY });
+    },
   });
 
   const createColumnMutation = useMutation({
@@ -248,6 +265,12 @@ export const useBoardDetail = (boardId: string | undefined) => {
     board,
     isLoading,
     error,
+
+    updateBoard: updateBoardMutation.mutateAsync,
+    isUpdatingBoard: updateBoardMutation.isPending,
+
+    deleteBoard: deleteBoardMutation.mutateAsync,
+    isDeletingBoard: deleteBoardMutation.isPending,
 
     createColumn: createColumnMutation.mutateAsync,
     isCreatingColumn: createColumnMutation.isPending,

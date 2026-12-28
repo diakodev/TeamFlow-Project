@@ -30,7 +30,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         },
       ]),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>('JWT_SECRET') || 'super-secret-key-teamflow-mvp',
+secretOrKey: configService.getOrThrow<string>('JWT_SECRET'),
     });
   }
 

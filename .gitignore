@@ -26,3 +26,9 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+# Local SQLite databases
+backend/prisma/dev.db
+backend/prisma/dev-backup.db
+# Temporary database migration scripts
+backend/check-sqlite.js
+backend/transfer-data.js
