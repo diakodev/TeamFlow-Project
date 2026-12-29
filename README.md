@@ -1,106 +1,77 @@
 # TeamFlow
 
-**TeamFlow** is a lightweight, web-based task management application inspired by Trello. It provides a Kanban-style interface for organizing tasks through Boards and Columns, helping users manage their work with a simple and structured workflow.
+**A Full-Stack Kanban Task Management Application**
 
-The project is built as a portfolio-oriented application, with a focus on clean architecture, maintainable code, clear separation of responsibilities, and a well-defined development process.
+TeamFlow is a responsive task management application inspired by Kanban boards. It helps users organize tasks, manage workflows, and track progress through an intuitive interface.
 
 ## Live Demo
 
-- **Live Application:** [Coming Soon]
-- **Repository:** [GitHub Repository URL]
+**[Visit TeamFlow](https://team-flow-project-blue.vercel.app)**
 
-## Overview
+Explore the deployed application:
 
-TeamFlow is designed to make task organization straightforward. Users can create Boards, organize their work into Columns, and manage Tasks through a visual Kanban workflow.
+- Frontend: Vercel
+- Backend: Railway
+- Database: PostgreSQL (Neon)
 
-The application focuses on essential task management capabilities rather than complex project management features.
+## Features
 
-## Core Features
+- User registration and authentication.
+- Personal workspace and board management.
+- Task creation, editing, and deletion.
+- Drag and drop tasks between lists.
+- Task priorities and labels.
+- Checklists and task progress tracking.
+- Comments and file attachments.
+- Responsive user interface.
 
-### Board Management
-- Create, view, update, and delete Boards.
-- Manage Boards owned by the authenticated user.
+## Tech Stack
 
-### Column Management
-- Create, rename, and delete Columns.
-- Reorder Columns within a Board.
-- Organize Tasks into different workflow stages.
-
-### Task Management
-- Create, view, update, and delete Tasks.
-- Assign a title and optional description.
-- Set an optional due date.
-- Set a priority level: Low, Medium, or High.
-- Move Tasks between Columns.
-- Reorder Tasks within a Column.
-
-### Drag and Drop
-- Move Tasks between Columns.
-- Reorder Tasks within the same Column.
-- Reorder Columns within a Board.
-
-## Technology Stack
-
-### Frontend
-- React
-- TypeScript
-- TanStack Query
-- React Router
-- Redux
-- Tailwind CSS (CDN)
-
-### Backend
-- NestJS
-- TypeScript
-
-### Database & ORM
-- PostgreSQL
-- Prisma
-
-### Testing
-- Jest
-
-### Package Manager
-- PNPM
-
-### Security
-- OWASP Top 10 security considerations
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| State Management | TanStack Query, Redux |
+| Routing | React Router |
+| Styling | Tailwind CSS |
+| Forms & Validation | React Hook Form, Yup |
+| Backend | NestJS, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Testing | Jest |
+| Package Manager | PNPM |
 
 ## Architecture
 
-TeamFlow follows a **Modular Monolith** architecture on the backend, with separate frontend and backend applications communicating through REST APIs.
+TeamFlow follows a **Modular Monolith** architecture on the backend and a folder-based architecture on the frontend.
 
-### Backend Architecture
+The application uses REST APIs for communication between the frontend and backend.
 
-The backend follows a layered architecture:
+Frontend architecture:
 
-`Controller → Service → Repository → Prisma → PostgreSQL`
-
-Each layer has a specific responsibility:
-
-- **Controller:** Handles incoming HTTP requests and responses.
-- **Service:** Contains application business logic.
-- **Repository:** Handles data access and persistence.
-- **Prisma:** Provides database access through the ORM.
-- **PostgreSQL:** Stores application data.
-
-### Frontend Architecture
-
-The frontend uses a folder-based architecture with the following responsibility-oriented layers:
-
-- **API:** Handles communication with the backend.
-- **Hooks:** Manages server-state queries and mutations using TanStack Query.
-- **Services:** Contains frontend application logic.
+- **API:** Handles HTTP requests.
+- **Hooks:** Manages server state using TanStack Query.
+- **Services:** Contains application and business logic.
 - **Components:** Provides reusable UI elements.
-- **Pages:** Composes the application screens.
+- **Pages:** Composes application screens.
 
-TanStack Query is used for server state, while Redux and React state are used for client-side state when needed.
+TanStack Query manages server state, while Redux and React state handle client-side state when needed.
 
-## Project Context & Documentation
+## Project Structure
 
-TeamFlow follows a documentation-driven development approach. Its context files define the project's requirements, technical decisions, architecture, domain rules, and development guidelines.
+```text
+TeamFlow-Project/
+├── BackEnd/
+├── FrontEnd/
+├── Context/
+├── .gitignore
+└── README.md
+```
 
-The documentation is maintained under the `Context/` directory.
+### Context Engineering
+
+TeamFlow follows a documentation-driven development approach. Project context files define requirements, technical decisions, architecture, domain rules, and development guidelines.
+
+Documentation is maintained under the `Context/` directory.
 
 | File | Description |
 |---|---|
@@ -120,19 +91,15 @@ Current feature documentation:
 
 - `task.md` — Task feature specifications and capabilities.
 
-## Project Scope
+## Deployment
 
-TeamFlow focuses on essential Kanban-based task management.
+The application is deployed using:
 
-The following areas are intentionally outside the current project scope:
+- **Frontend:** [Vercel](https://vercel.com/)
+- **Backend:** [Railway](https://railway.com/)
+- **Database:** [Neon](https://neon.tech/)
 
-- Advanced project management capabilities.
-- Internal chat and communication systems.
-- Voice and video calls.
-- CRM, accounting, and ERP functionality.
-- Advanced automation and workflow engines.
-- Billing and subscription management.
-- Complex roles and permission systems.
+The frontend communicates with the deployed backend through environment-based API configuration.
 
 ## Development Principles
 
@@ -154,7 +121,7 @@ Environment-specific configuration should be provided through environment variab
 
 ## Project Status
 
-TeamFlow is an evolving portfolio project. Its implementation and documentation are maintained together to keep technical decisions and application behavior aligned.
+TeamFlow is a portfolio project developed to demonstrate full-stack software engineering skills, including frontend development, backend development, database integration, application architecture, and deployment.
 
 ## License
 
