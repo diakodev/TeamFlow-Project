@@ -6,7 +6,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
 app.enableCors({
-  origin: '*',
+  origin: 'https://team-flow-project-blue.vercel.app',
   credentials: false,
 });
 
